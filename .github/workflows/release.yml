@@ -1,0 +1,45 @@
+# GitHub'da bir Release yayınlanınca PyPI ve npm'e gönderir.
+#
+# Bir kerelik kurulum:
+#  - PyPI: pypi.org'da "trusted publisher" olarak bu repo + release.yml eklenir
+#    (token gerekmez).
+#  - npm: npmjs.com'da "trusted publishing" ile bu repo + release.yml eklenir
+#    (token gerekmez).
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: cp README.md LICENSE python/
+      - run: pip install build && python -m build python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist
+
+  npm:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: cp README.md LICENSE js/
+      - run: npm publish --provenance --access public
+        working-directory: js

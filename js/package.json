@@ -1,0 +1,49 @@
+{
+  "name": "tr-isgunu",
+  "version": "0.1.0",
+  "description": "Türkiye resmi tatilleri ve iş günü hesabı: dini bayramlar, arefe yarım günleri, iş günü ekleme/sayma. Sıfır bağımlılık.",
+  "main": "index.js",
+  "module": "index.mjs",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "resmi-tatil",
+    "is-gunu",
+    "bayram",
+    "ramazan-bayrami",
+    "kurban-bayrami",
+    "turkey-holidays",
+    "business-days",
+    "working-days",
+    "turkiye",
+    "holidays"
+  ],
+  "author": "Dea Teknoloji",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alacaprophet/tr-isgunu.git",
+    "directory": "js"
+  },
+  "bugs": "https://github.com/Alacaprophet/tr-isgunu/issues",
+  "homepage": "https://github.com/Alacaprophet/tr-isgunu#readme"
+}

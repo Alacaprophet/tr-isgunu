@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e . pytest
+      - run: pytest
+
+  js:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22]
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
+
+  # İki sürüm aynı girdiye aynı cevabı veriyor mu?
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python scripts/parity.py
+
+  # Yerleşik bayram verisi bitmeye yaklaşınca hatırlat
+  veri-kapsami:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dini bayram verisi en az gelecek yılı kapsıyor mu
+        run: |
+          python - <<'PY'
+          import datetime, sys
+          sys.path.insert(0, "python/src")
+          from tr_isgunu import SON_YIL
+          if SON_YIL <= datetime.date.today().year:
+              print(f"::warning::Dini bayram verisi {SON_YIL} yılında bitiyor. Diyanet takvimini kontrol edip yeni yılı ekleyin.")
+          PY
