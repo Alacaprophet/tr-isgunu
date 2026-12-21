@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Türkiye resmi tatilleri ve iş günü hesabı: dini bayramlar, arefe yarım günleri, iş günü ekleme/sayma. Sıfır bağımlılık."
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{name = "Dea Teknoloji"}]
 keywords = [
     "resmi tatil", "is gunu", "iş günü hesaplama", "bayram", "ramazan bayrami",
