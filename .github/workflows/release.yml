@@ -27,6 +27,7 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: python/dist
+          skip-existing: true
 
   npm:
     runs-on: ubuntu-24.04
@@ -37,9 +38,22 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm install -g npm@latest
       - run: cp README.md LICENSE js/
+      # İlk sürüm npm'e elle yüklendiği için (trusted publishing paketin var olmasını
+      # istiyor) aynı sürümü tekrar yüklemeye çalışma
+      - name: Bu sürüm npm'de zaten var mı?
+        id: check
+        working-directory: js
+        run: |
+          name=$(node -p "require('./package.json').name")
+          ver=$(node -p "require('./package.json').version")
+          if npm view "$name@$ver" version >/dev/null 2>&1; then
+            echo "$name@$ver zaten yayında, atlanıyor"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm publish --provenance --access public
+        if: steps.check.outputs.skip != 'true'
         working-directory: js
